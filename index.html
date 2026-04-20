@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KI-Readiness Assessment | Senat der Wirtschaft Deutschland</title>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root {
+  --navy: #1b2b6b;
+  --navy-mid: #2d4090;
+  --navy-light: #e8ecf7;
+  --navy-xlight: #f2f4fb;
+  --silver: #8c8c8c;
+  --silver-light: #b8b8b8;
+  --silver-xlight: #e8e8e8;
+  --white: #ffffff;
+  --bg: #f0f2f6;
+  --text: #1a1a2e;
+  --text-muted: #5a6070;
+  --gold: #b8960c;
+  --gold-light: #faf3d0;
+  --green: #1a6b3c;
+  --green-light: #e0f2ea;
+  --red: #b82020;
+  --red-light: #fce8e8;
+  --amber: #b86010;
+  --amber-light: #fdf0d8;
+  --radius: 4px;
+  --radius-lg: 8px;
+  --shadow: 0 2px 20px rgba(27,43,107,0.10);
+  --shadow-lg: 0 8px 40px rgba(27,43,107,0.16);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Raleway', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.6;
+  position: relative;
+}
+
+/* ── Concentric circles background (matching senat-deutschland.de) ── */
+body::before {
+  content: '';
+  position: fixed;
+  top: -200px; right: -200px;
+  width: 900px; height: 900px;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow:
+    0 0 0 1px rgba(27,43,107,0.05),
+    0 0 0 60px rgba(27,43,107,0.03),
+    0 0 0 120px rgba(27,43,107,0.025),
+    0 0 0 180px rgba(27,43,107,0.02),
+    0 0 0 240px rgba(27,43,107,0.015),
+    0 0 0 300px rgba(27,43,107,0.01),
+    0 0 0 360px rgba(27,43,107,0.008);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.page { display: none; position: relative; z-index: 1; }
+.page.active { display: block; }
+.container { max-width: 820px; margin: 0 auto; padding: 0 28px; }
+
+/* ── NAVBAR ── */
+.navbar {
+  background: var(--white);
+  border-bottom: 1px solid var(--silver-xlight);
+  position: sticky; top: 0; z-index: 100;
+}
+.nav-inner {
+  max-width: 820px; margin: 0 auto;
+  padding: 0 28px;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 72px;
+}
+.nav-logo img { height: 40px; display: block; }
+.nav-right { display: flex; align-items: center; gap: 20px; }
+.nav-tag {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--navy);
+  border: 1px solid rgba(27,43,107,0.3);
+  padding: 5px 14px; border-radius: 2px;
+}
+.nav-progress-wrap { height: 2px; background: var(--silver-xlight); }
+.nav-progress-bar {
+  height: 2px; background: var(--navy);
+  transition: width 0.5s ease; width: 0%;
+}
+
+/* ── BUTTONS ── */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: 'Raleway', sans-serif;
+  font-size: 14px; font-weight: 600;
+  padding: 13px 28px; border-radius: var(--radius);
+  border: none; cursor: pointer; text-decoration: none;
+  letter-spacing: 0.04em; transition: all 0.2s;
+}
+.btn-navy {
+  background: var(--navy); color: var(--white);
+}
+.btn-navy:hover { background: var(--navy-mid); transform: translateY(-1px); box-shadow: 0 4px 20px rgba(27,43,107,0.3); }
+.btn-outline {
+  background: transparent; color: var(--navy);
+  border: 1.5px solid rgba(27,43,107,0.35);
+}
+.btn-outline:hover { background: var(--navy-xlight); border-color: var(--navy); }
+.btn-sm { font-size: 13px; padding: 10px 20px; }
+
+/* ── INTRO PAGE ── */
+.intro-hero {
+  background: var(--navy);
+  padding: 80px 0 70px;
+  position: relative; overflow: hidden;
+}
+.intro-hero::after {
+  content: '';
+  position: absolute; top: -100px; right: -100px;
+  width: 500px; height: 500px; border-radius: 50%;
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,0.06),
+    0 0 0 60px rgba(255,255,255,0.04),
+    0 0 0 120px rgba(255,255,255,0.03),
+    0 0 0 180px rgba(255,255,255,0.02);
+  pointer-events: none;
+}
+.hero-eyebrow {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.2em;
+  text-transform: uppercase; color: rgba(255,255,255,0.55);
+  margin-bottom: 18px;
+}
+.hero-title {
+  font-family: 'Merriweather', serif;
+  font-size: 42px; font-weight: 700;
+  color: var(--white); line-height: 1.2;
+  margin-bottom: 8px;
+}
+.hero-title span { color: rgba(255,255,255,0.55); font-weight: 300; }
+.hero-motto {
+  font-size: 13px; font-weight: 500; letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 22px;
+}
+.hero-sub {
+  font-size: 16px; color: rgba(255,255,255,0.7);
+  font-weight: 300; max-width: 560px;
+  line-height: 1.75; margin-bottom: 0;
+}
+.hero-rule { width: 48px; height: 2px; background: rgba(255,255,255,0.25); margin: 28px 0; }
+.hero-stats { display: flex; gap: 48px; }
+.stat-num {
+  font-family: 'Merriweather', serif;
+  font-size: 36px; font-weight: 300; color: var(--white); line-height: 1;
+}
+.stat-lbl { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-top: 4px; }
+
+/* ── INTRO BODY ── */
+.intro-body { padding: 52px 0 60px; }
+.section-card {
+  background: var(--white);
+  border: 1px solid var(--silver-xlight);
+  border-radius: var(--radius-lg);
+  padding: 36px 40px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+.section-card h2 {
+  font-family: 'Merriweather', serif;
+  font-size: 20px; font-weight: 700; color: var(--navy);
+  margin-bottom: 16px;
+}
+.section-card p {
+  font-size: 15px; color: var(--text-muted);
+  line-height: 1.8; margin-bottom: 12px;
+}
+.section-card p:last-of-type { margin-bottom: 0; }
+
+.fields-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+.field-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 14px;
+  background: var(--navy-xlight);
+  border-radius: var(--radius);
+  border-left: 3px solid var(--navy);
+  font-size: 13px;
+}
+.field-item-num {
+  width: 24px; height: 24px; border-radius: 50%;
+  background: var(--navy); color: var(--white);
+  font-size: 11px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.field-item-name { flex: 1; font-weight: 600; color: var(--navy); line-height: 1.3; }
+.field-item-wgt { font-size: 12px; font-weight: 700; color: var(--navy-mid); }
+
+.form-label { display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--navy); margin-bottom: 8px; }
+.form-input {
+  width: 100%; padding: 13px 16px;
+  border: 1.5px solid var(--silver-xlight);
+  border-radius: var(--radius);
+  font-family: 'Raleway', sans-serif; font-size: 15px;
+  color: var(--text); background: var(--white);
+  transition: border-color 0.2s; outline: none; margin-bottom: 18px;
+}
+.form-input:focus { border-color: var(--navy); }
+.form-input::placeholder { color: var(--silver-light); }
+
+/* ── ASSESSMENT PAGE ── */
+.assess-wrap { padding: 32px 0 72px; }
+.field-banner {
+  background: var(--white);
+  border: 1px solid var(--silver-xlight);
+  border-top: 4px solid var(--navy);
+  border-radius: var(--radius-lg);
+  padding: 28px 32px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+.field-banner.c2 { border-top-color: #4a3fa0; }
+.field-banner.c3 { border-top-color: #a02020; }
+.field-banner.c4 { border-top-color: #0f6b56; }
+.field-banner.c5 { border-top-color: #1a6b3c; }
+.field-banner.c6 { border-top-color: #8a5500; }
+.field-banner.c7 { border-top-color: #5a2060; }
+.field-step { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--silver); margin-bottom: 8px; }
+.field-name {
+  font-family: 'Merriweather', serif;
+  font-size: 24px; font-weight: 700; color: var(--navy);
+  line-height: 1.25; margin-bottom: 10px;
+}
+.field-desc { font-size: 14px; color: var(--text-muted); line-height: 1.7; }
+.field-weight {
+  display: inline-block; margin-top: 14px;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  background: var(--navy); color: var(--white);
+  padding: 4px 12px; border-radius: 2px;
+}
+
+.alert-banner {
+  display: flex; gap: 12px; align-items: flex-start;
+  padding: 14px 18px;
+  border-radius: var(--radius);
+  margin-bottom: 18px;
+  font-size: 13.5px; line-height: 1.6;
+  border-left: 3px solid;
+}
+.alert-amber { background: var(--amber-light); color: #6b3800; border-color: var(--amber); }
+.alert-red   { background: var(--red-light);   color: #6b0000; border-color: var(--red); }
+
+/* ── QUESTION CARDS ── */
+.q-card {
+  background: var(--white);
+  border: 1px solid var(--silver-xlight);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: 14px;
+  box-shadow: var(--shadow);
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.q-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-1px); }
+.q-card.lock { border-top: 3px solid var(--red); }
+.q-top { padding: 22px 26px 16px; }
+.q-num { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--silver); margin-bottom: 8px; }
+.q-text { font-size: 16px; font-weight: 600; color: var(--navy); line-height: 1.5; margin-bottom: 6px; }
+.q-context { font-size: 13px; color: var(--text-muted); line-height: 1.6; font-style: italic; }
+.q-lock-tag {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
+  color: var(--red); background: var(--red-light);
+  padding: 3px 10px; border-radius: 2px; margin-top: 10px;
+}
+
+.answers-row { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--silver-xlight); }
+.ans-btn {
+  padding: 16px 12px;
+  background: var(--white); border: none;
+  border-right: 1px solid var(--silver-xlight);
+  cursor: pointer; text-align: center;
+  transition: all 0.15s; font-family: 'Raleway', sans-serif;
+}
+.ans-btn:last-child { border-right: none; }
+.ans-btn:hover { background: var(--navy-xlight); }
+.ans-circle {
+  width: 32px; height: 32px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700;
+  margin: 0 auto 8px;
+  border: 1.5px solid var(--silver-xlight);
+  color: var(--text-muted);
+  transition: all 0.15s;
+}
+.ans-label { font-size: 12px; font-weight: 600; color: var(--text-muted); display: block; }
+.ans-desc  { font-size: 11px; color: var(--silver); line-height: 1.4; margin-top: 3px; display: block; }
+
+.ans-btn.sel-1 { background: var(--red-light); }
+.ans-btn.sel-1 .ans-circle { background: var(--red); border-color: var(--red); color: white; }
+.ans-btn.sel-1 .ans-label { color: var(--red); }
+
+.ans-btn.sel-2 { background: var(--amber-light); }
+.ans-btn.sel-2 .ans-circle { background: var(--amber); border-color: var(--amber); color: white; }
+.ans-btn.sel-2 .ans-label { color: var(--amber); }
+
+.ans-btn.sel-3 { background: var(--navy-xlight); }
+.ans-btn.sel-3 .ans-circle { background: var(--navy); border-color: var(--navy); color: white; }
+.ans-btn.sel-3 .ans-label { color: var(--navy); }
+
+.ans-btn.sel-4 { background: var(--green-light); }
+.ans-btn.sel-4 .ans-circle { background: var(--green); border-color: var(--green); color: white; }
+.ans-btn.sel-4 .ans-label { color: var(--green); }
+
+/* ── BOTTOM NAV ── */
+.bottom-nav {
+  background: var(--white);
+  border: 1px solid var(--silver-xlight);
+  border-radius: var(--radius-lg);
+  padding: 18px 24px;
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: 24px; box-shadow: var(--shadow);
+}
+.step-dots { display: flex; gap: 5px; }
+.dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--silver-xlight); transition: all 0.2s;
+}
+.dot.done { background: rgba(27,43,107,0.4); }
+.dot.active { background: var(--navy); width: 20px; border-radius: 4px; }
+
+/* ── RESULTS ── */
+.results-wrap { padding: 32px 0 72px; }
+.results-hero {
+  background: var(--navy);
+  border-radius: var(--radius-lg);
+  padding: 44px 44px;
+  margin-bottom: 20px;
+  display: flex; gap: 44px; align-items: center;
+  position: relative; overflow: hidden;
+}
+.results-hero::after {
+  content: '';
+  position: absolute; bottom: -80px; right: -80px;
+  width: 280px; height: 280px; border-radius: 50%;
+  box-shadow: 0 0 0 40px rgba(255,255,255,0.04), 0 0 0 80px rgba(255,255,255,0.025);
+}
+.results-score-wrap { text-align: center; flex-shrink: 0; }
+.score-big {
+  font-family: 'Merriweather', serif;
+  font-size: 80px; font-weight: 300;
+  color: var(--white); line-height: 1;
+}
+.score-of { font-size: 13px; color: rgba(255,255,255,0.4); letter-spacing: 0.1em; margin-top: 4px; }
+.score-pill {
+  display: inline-block; margin-top: 14px;
+  padding: 6px 18px; border-radius: 2px;
+  font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+}
+.results-text { flex: 1; }
+.results-company { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 8px; }
+.results-level { font-family: 'Merriweather', serif; font-size: 28px; font-weight: 700; color: var(--white); margin-bottom: 10px; line-height: 1.2; }
+.results-rec { font-size: 14px; color: rgba(255,255,255,0.7); line-height: 1.7; }
+
+.results-section {
+  background: var(--white);
+  border: 1px solid var(--silver-xlight);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow);
+}
+.rs-title {
+  font-family: 'Merriweather', serif;
+  font-size: 18px; font-weight: 700; color: var(--navy);
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--silver-xlight);
+  margin-bottom: 22px;
+}
+.score-bar-row { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.sbr-name { font-size: 13px; font-weight: 600; color: var(--text); width: 220px; flex-shrink: 0; }
+.sbr-track { flex: 1; height: 8px; background: var(--silver-xlight); border-radius: 4px; overflow: hidden; }
+.sbr-fill { height: 8px; border-radius: 4px; transition: width 0.8s cubic-bezier(0.4,0,0.2,1); }
+.sbr-val { font-size: 13px; font-weight: 700; width: 36px; text-align: right; }
+.sbr-tag { font-size: 11px; font-weight: 600; width: 72px; }
+
+.sperr-box {
+  background: var(--red-light);
+  border: 1px solid rgba(184,32,32,0.3);
+  border-left: 4px solid var(--red);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  margin-bottom: 18px;
+  font-size: 13.5px; color: #6b0000; line-height: 1.6;
+}
+
+.rec-card {
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin-bottom: 10px;
+  border-left: 4px solid;
+}
+.rc-1 { background: var(--red-light);   border-color: var(--red); }
+.rc-2 { background: var(--amber-light); border-color: var(--amber); }
+.rc-3 { background: var(--navy-xlight); border-color: var(--navy); }
+.rc-pri { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 4px; }
+.rc-1 .rc-pri { color: var(--red); }
+.rc-2 .rc-pri { color: var(--amber); }
+.rc-3 .rc-pri { color: var(--navy); }
+.rc-field { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+.rc-text { font-size: 13.5px; color: var(--text-muted); line-height: 1.65; }
+
+.chart-center { display: flex; justify-content: center; padding: 12px 0; }
+
+.results-footer-card {
+  background: var(--navy-xlight);
+  border: 1px solid rgba(27,43,107,0.15);
+  border-left: 4px solid var(--navy);
+  border-radius: var(--radius-lg);
+  padding: 28px 32px;
+  margin-top: 16px;
+}
+.results-footer-card h3 {
+  font-family: 'Merriweather', serif;
+  font-size: 16px; font-weight: 700; color: var(--navy);
+  margin-bottom: 10px;
+}
+.results-footer-card p { font-size: 13.5px; color: var(--text-muted); line-height: 1.75; }
+
+.btn-row { display: flex; gap: 12px; justify-content: flex-end; margin-top: 20px; }
+
+@media (max-width: 620px) {
+  .hero-title { font-size: 28px; }
+  .answers-row { grid-template-columns: 1fr 1fr; }
+  .ans-btn:nth-child(2) { border-right: none; }
+  .ans-btn:nth-child(3), .ans-btn:nth-child(4) { border-top: 1px solid var(--silver-xlight); }
+  .results-hero { flex-direction: column; padding: 32px 24px; }
+  .fields-grid { grid-template-columns: 1fr; }
+  .sbr-name { width: 140px; font-size: 12px; }
+  .score-big { font-size: 60px; }
+}
+@media print {
+  .navbar, .bottom-nav, .btn-row { display: none !important; }
+  .results-hero { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  body { background: white; }
+  body::before { display: none; }
+}
+</style>
+</head>
+<body>
+<nav class="navbar">
+  <div class="nav-inner">
+    <div class="nav-logo">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAfQAAAByCAMAAACSltPJAAADAFBMVEVMaXHg//97enoBAHZ7enp5fn4dNGQEABd5eXo1UlUdM2V8e3sPO2t8e3sdM2R7eXmrrKwcM2QdNWUcM2R7enp8e3t7e3t9eHh8enp3d3gcM2V7enp7enp7eHh7e3t7eXl4d3h7enp7eXl8e3scM2V7eXl8enpgY298e3scNGR8e3scNGUdM2J8e3scM2V7e3t8e3t7enoZL2F8e3t7enobM2R8e3t8e3scM2V7enp8e3t6eXl7enobM2N8enrs6+wcM2R6eHh7enp8e3t6eHizsrEbM2QcM2UcNGXu7u57e3v29fYbMmQcM2T9+/18e3saMmStrawcM2V7eXl6eXkdNGV+fX18e3vs7Oynpqbi4uJ7eXkcM2UcM2R8e3vf3+AcM2QcM2QdNWccM2QaMmTn5+ccMmQcM2V8e3vExMS3t7a2trYbMmSCgYEbM2TIx8fk4+SYmJccM2Xd3d3m5ue1tbSmpqegoKDGxcXS0tJ6eXmura7Nzc2joqLBwMDHxscbMmOoqKjk4+TW1tbc3Nzg4OAaMWQYLl7b29zQ0NDd3d3FxMTFxMV/fn67ury4t7esq6zw7+/GxsbOzs7u7u6rqq2wr69ycXHa2tqPjpGhoaCBf3+NjIuZmpz09PSnpqZoZ2eMi4sYL2Lp6emcnJzu7u9KV391fJxsa2qQkI/k5OQhOWssP21XYYlFU35bZYo5SXRna3VncZMdNGV8e3uBgIAeN2qCgYF+fX0dNWaDgoIeNmkdNWeEg4OGhYV9fHwfOG0bMmQVLWAYL2IgNmcSKV4NJVskOGkxQnDNzMrZ2Nbc29nR0M9EUns9THf///4GH1bo5+YoPGvW1NLJyMc3R3RWYoa8u70sP265uLfk4+GJiIiOk6hbZ4qBh6BLWYDEw8RtdpWHjKL5+PWZnLBRXYPv7uz08/G0tcJ6gJvg39ulprVia43BwMBocZLe3d9ze5eqrL2xsbrGxc2forKOjY3Ly9Lt6+e+v8vU09qYmaiSl628u8SqqrWDgYFrcYw8+6PWAAAA9nRSTlMAAfsC/QL+AQQD/f0E+vuCA6cf7vjsPyCHCPmbrzBNUxCOYLu7bmQK52zKwCLyUHjZog7fRMR00s8rtCXEFZULexhqWxT9hp3oEakFrTUCwCj+4TQc9Pl+GP4rSNw97iN0kfvKLzhctDxuuptg/NVWX/5mb0Yczf09RziAlrEszULneK9Xl1ZIvtbWhOfz5dVTg7fqoDlm/evQlKWs5uJG/On81mW+v8nigfHTwtZm7N5A9f////////////////////////////////////////////////////////////////////////////////////////4A0Rp7AAAACXBIWXMAAAsSAAALEgHS3X78AAAgAElEQVR4nO19B3QTV7fuljTSaCRZ2CCKTa823VSHajqY3nuA0EsCJPSEFiAJ6b335K+3vPfWkkZdltXcO9gYcAHTwfTekrf2GclWGdly4b/33cdeWYkjjWbOzDfnnF2+vTfAc3kuNQktYhgF8/w5/X8iNMPQ/7qrMZ4XixYpGJEoyJXpYMJ7aJBL0cG/Il8zCqa2lw8yhup/Xbujg/6sDiMJIhzgdN9hU95eNi5iGTxb+Gkx/kvRt280o/BciQ4GPP8Z+D4Qieo0mKDfCOr6wyBf04wUb7x2EhKkYmntAWPEQMOwd0ZEbIwymbRJSZOfLei0CPr2GrdmwOIJL3QfMHn8uK69pgzjPQ6G9WjMJz14Dh/Wo3GQQQ/r0bhH36Bjgb6rR7w8jP+Gg1zeLYoa7nJkc18hb3ow1CObB5FovwOlgYe0AxqfaW1ELAZQTH9tzQSZVmtWqyWSKFPEMwWdhr7LFsuSTGaD2mA2abVJWtmcCRu7j1P4XVUEjTc2mdCERyY0WQY+N0lDj8VNmkT05VsBolfMmTAn6GssgnFJSUkREKjGiGDcHN6ru8cwZ010NY9JDLNiljT1kX7TWvRvxw+7GFqoYprySc+h7bxXHCmM1gQcGNOtff9IEIeMGc3QQDfu2n1OksmslskkErVaLdM+U9AZmLIxySyT4ZKSpDWpZVFREgR/+Yt+T14EPeaYnGaz2aD2iMFgMJjNZpl2gO8IRTAlyrScDzsahs3ULtcOCDIYGvpOMEcZmkz3fYm4rzZqZWYzXtKgVuNluaGQD8xmp2lO48Afed1lW1ZPhHWLXs8a2X6NRpJZ5idiaGmR48FWbyEfJA4Cr+Ol0OVkGH5ceVoW/zay3RZBiCoZrRABvDi+iVbrXC6rfLL8oAumhk8FEAjCa9jpahIG3okyKZebotaMW7ZsxPg1MyUmkyRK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" alt="Senat der Wirtschaft Deutschland">
+    </div>
+    <div class="nav-right">
+      <span class="nav-tag" id="nav-tag">KI-Assessment</span>
+    </div>
+  </div>
+  <div class="nav-progress-wrap">
+    <div class="nav-progress-bar" id="prog-bar"></div>
+  </div>
+</nav>
+
+<!-- PAGE 0: INTRO -->
+<div id="page-intro" class="page active">
+  <div class="intro-hero">
+    <div class="container">
+      <div class="hero-eyebrow">Exklusiv für Senatsmitglieder · Vertraulich</div>
+      <h1 class="hero-title">KI-Readiness &<br><span>Umsetzungsqualität</span></h1>
+      <div class="hero-motto">Wirtschaft für Menschen</div>
+      <p class="hero-sub">Ihr persönliches Selbst-Assessment — technisch fundiert, ethisch ausgerichtet, unternehmerisch gedacht. Basierend auf dem Konzeptpapier von Christian Plenk, Senator.</p>
+      <div class="hero-rule"></div>
+      <div class="hero-stats">
+        <div><div class="stat-num">7</div><div class="stat-lbl">Bewertungsfelder</div></div>
+        <div><div class="stat-num">38</div><div class="stat-lbl">Kriterien</div></div>
+        <div><div class="stat-num">~20</div><div class="stat-lbl">Minuten</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="intro-body">
+    <div class="container">
+      <div class="section-card">
+        <h2>Warum dieses Assessment?</h2>
+        <p>Als Mitglied des Senats der Wirtschaft stehen Sie beim Thema KI vor Fragen, die weit über Technologie hinausgehen: Wie schütze ich meine Mitarbeiter? Was darf KI entscheiden, was nicht? Welche Verantwortung trage ich gegenüber Gesellschaft und Demokratie?</p>
+        <p>Dieses Assessment bewertet Ihr Unternehmen nach den Werten des Senats — gleichgewichtig in Ethik, sozialer Verantwortung, Governance und technischer Reife. Alle Fragen sind für Geschäftsführer und Inhaber ohne IT-Fachkenntnisse verständlich.</p>
+      </div>
+      <div class="section-card">
+        <h2>Die 7 Bewertungsfelder</h2>
+        <p>Die Gewichtung setzt bewusst andere Akzente als rein technische Assessments: Ethik und soziale Verantwortung erhalten zusammen 42 % — mehr als technische Reife und Strategie zusammen.</p>
+        <div class="fields-grid" id="fields-preview"></div>
+      </div>
+      <div class="section-card">
+        <h2>Ihre Angaben</h2>
+        <label class="form-label" for="inp-company">Unternehmen</label>
+        <input class="form-input" id="inp-company" type="text" placeholder="z.B. Mustermann GmbH">
+        <label class="form-label" for="inp-name">Ihr Name (optional)</label>
+        <input class="form-input" id="inp-name" type="text" placeholder="z.B. Dr. Maria Müller">
+        <label class="form-label" for="inp-sector">Branche (optional)</label>
+        <input class="form-input" id="inp-sector" type="text" placeholder="z.B. Maschinenbau, Beratung, Handel …">
+        <div style="text-align:center;margin-top:8px">
+          <button class="btn btn-navy" onclick="startAssessment()">
+            Assessment starten
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 1: ASSESSMENT -->
+<div id="page-assess" class="page">
+  <div class="container assess-wrap">
+    <div id="field-banner"></div>
+    <div id="alert-area"></div>
+    <div id="questions-area"></div>
+    <div class="bottom-nav">
+      <button class="btn btn-outline btn-sm" onclick="navBack()">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        Zurück
+      </button>
+      <div class="step-dots" id="step-dots"></div>
+      <button class="btn btn-navy btn-sm" id="btn-fwd" onclick="navForward()">
+        Weiter
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 2: RESULTS -->
+<div id="page-results" class="page">
+  <div class="container results-wrap">
+    <div id="results-hero-area"></div>
+    <div id="sperr-area"></div>
+    <div class="results-section">
+      <div class="rs-title">Score je Bewertungsfeld</div>
+      <div id="score-bars"></div>
+    </div>
+    <div class="results-section">
+      <div class="rs-title">Stärkenprofil</div>
+      <div class="chart-center"><canvas id="radar-canvas" width="380" height="380"></canvas></div>
+    </div>
+    <div class="results-section">
+      <div class="rs-title">Ihre wichtigsten Handlungsfelder</div>
+      <div id="rec-cards"></div>
+    </div>
+    <div class="results-footer-card">
+      <h3>Nächste Schritte im Senat</h3>
+      <p>Dieses Ergebnis ist ein Ausgangspunkt — kein Urteil. Der Senat der Wirtschaft bietet Mitgliedern einen geschützten Raum für die Weiterentwicklung: in Kommissionen, im Peer-Exchange und durch gezielte Expertenprogramme. <br><strong>Senat der Wirtschaft Deutschland e.V.</strong> · Adenauerallee 206 · 53113 Bonn · senat-deutschland.de</p>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-outline btn-sm" onclick="window.print()">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6z"/></svg>
+        Drucken
+      </button>
+      <button class="btn btn-outline btn-sm" onclick="resetAll()">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M1 4v6h6M23 20v-6h-6M20.49 9A9 9 0 005.64 5.64L1 10M23 14l-4.64 4.36A9 9 0 013.51 15"/></svg>
+        Neu starten
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+const FIELDS = [
+  {
+    id:1, cls:"c1", name:"Strategische KI-Ausrichtung", weight:0.12,
+    accent:"#1b2b6b",
+    desc:"Haben Sie als Unternehmensleitung bewusst entschieden, welche Rolle KI in Ihrem Unternehmen spielen soll — oder ist KI eher ungeplant eingezogen?",
+    qs:[
+      {id:"1a",lock:false,
+       q:"Haben Sie eine klare Vorstellung, wohin Sie Ihr Unternehmen mit KI führen wollen?",
+       ctx:"Gemeint ist eine bewusste unternehmerische Entscheidung — nicht unbedingt ein formales Strategiedokument.",
+       opts:[{l:"Kein Plan",d:"KI wird genutzt, wenn es sich ergibt."},
+             {l:"Ansatzweise",d:"Ideen vorhanden, aber keine klare Richtung."},
+             {l:"Mit Richtung",d:"Definiert, wofür KI nützlich ist und was nicht."},
+             {l:"Mit Roadmap",d:"Klare Ziele, Zeithorizonte und Verantwortlichkeiten."}]},
+      {id:"1b",lock:false,
+       q:"Wissen Sie, welche KI-Systeme in Ihrem Unternehmen eingesetzt werden — auch von Mitarbeitern eigenständig?",
+       ctx:"Viele Tools werden ohne Wissen der Geschäftsführung genutzt: ChatGPT, Copilot, KI in Buchhaltungssoftware …",
+       opts:[{l:"Kein Überblick",d:"Ich kenne den tatsächlichen KI-Einsatz nicht."},
+             {l:"Offiziell ja",d:"Offizielle Tools bekannt, inoffizielle nicht."},
+             {l:"Weitgehend",d:"Guter Überblick, mit gelegentlichen blinden Flecken."},
+             {l:"Vollständig",d:"Aktuelles Inventar aller KI-Systeme und -Nutzungen."}]},
+      {id:"1c",lock:false,
+       q:"Haben Sie für KI-Projekte ausreichend Budget und klare Verantwortlichkeit eingeplant?",
+       ctx:"Gemeint sind Ressourcen nicht nur für Technik, sondern auch für Schulungen, Compliance und ethische Begleitung.",
+       opts:[{l:"Nein",d:"KI läuft nebenbei — kein dediziertes Budget."},
+             {l:"Begrenzt",d:"Etwas Budget, reicht nur für den Einstieg."},
+             {l:"Ausreichend",d:"Realistisches Budget und verantwortliche Person."},
+             {l:"Umfassend",d:"Investition inkl. ethischer und sozialer Begleitung."}]},
+      {id:"1d",lock:false,
+       q:"Haben Sie geprüft, ob Ihre KI-Systeme unter das EU-KI-Gesetz (EU AI Act) fallen?",
+       ctx:"Seit 2024 gilt das weltweit erste KI-Gesetz. Bestimmte Anwendungen (HR, Kredit, Sicherheit) sind Hochrisiko-pflichtig.",
+       opts:[{l:"Nein",d:"Nicht bekannt oder nicht geprüft."},
+             {l:"Gehört davon",d:"Bekannt, aber keine systematische Prüfung."},
+             {l:"Grundlegend",d:"Systeme grob eingeordnet."},
+             {l:"Vollständig",d:"Alle Systeme klassifiziert, Hochrisiko-Pflichten erfüllt."}]}
+    ]
+  },
+  {
+    id:2, cls:"c2", name:"Ethik & Werteverankerung", weight:0.22,
+    accent:"#4a3fa0",
+    desc:"Haben Sie klare Grenzen gesetzt, was KI in Ihrem Unternehmen darf und was nicht — und ist das verbindlich?",
+    warning:{type:"amber", text:"Dieses Feld enthält Sperrfragen (⚑). Eine Bewertung mit 'Nein' bei einer Sperrfrage begrenzt das Gesamtergebnis auf Stufe I (KI-Beginner)."},
+    qs:[
+      {id:"2a",lock:false,
+       q:"Haben Sie in Ihrem Unternehmen Regeln definiert, was mit KI erlaubt ist und was nicht?",
+       ctx:"Das müssen keine langen Dokumente sein. Entscheidend: Gibt es verbindliche Leitplanken?",
+       opts:[{l:"Nein",d:"Keine klaren Regeln — jeder macht, was er für richtig hält."},
+             {l:"Informell",d:"Unausgesprochene Erwartungen, nichts Schriftliches."},
+             {l:"Vorhanden",d:"Schriftliche Richtlinien, bekannt und verbindlich."},
+             {l:"Vorbildlich",d:"Klare Regeln, regelmäßig überprüft, Ansprechpartner benannt."}]},
+      {id:"2b",lock:false,
+       q:"Stellen Sie sicher, dass Ihre KI-Systeme niemanden benachteiligen oder diskriminieren?",
+       ctx:"KI kann unbewusst diskriminieren — bei Bewerbungen, Kreditvergabe, Preisgestaltung. Gibt es eine Prüfung dafür?",
+       opts:[{l:"Nein",d:"Nicht überprüft."},
+             {l:"Gelegentlich",d:"Gelegentlich draufgeschaut, nicht systematisch."},
+             {l:"Regelmäßig",d:"Systematische Prüfung, Handeln bei Problemen."},
+             {l:"Proaktiv",d:"Aktive Fairness-Tests, dokumentierte Ergebnisse."}]},
+      {id:"2c",lock:true,
+       q:"⚑ Können Mitarbeiter und Kunden erfahren, wenn und wie KI über sie entschieden hat?",
+       ctx:"Sperrfrage — das Recht auf Erklärung ist gesetzlich verankert (DSGVO Art. 22, EU AI Act Art. 13). Beispiel: Wurde eine Anfrage von KI abgelehnt?",
+       opts:[{l:"Nein",d:"KI-Entscheidungen sind für Betroffene nicht erkennbar."},
+             {l:"Teilweise",d:"In manchen Bereichen ja, nicht konsequent."},
+             {l:"Weitgehend",d:"Betroffene können auf Anfrage Auskunft erhalten."},
+             {l:"Vollständig",d:"Transparenz ist Standard — proaktiv kommuniziert."}]},
+      {id:"2d",lock:true,
+       q:"⚑ Trifft immer ein Mensch die letzte Entscheidung bei Personal-, Kredit- oder sicherheitsrelevanten Urteilen?",
+       ctx:"Sperrfrage — KI darf bei wichtigen Entscheidungen unterstützen, aber niemals allein entscheiden. Dies gilt für Einstellungen, Entlassungen, Kredite, Sicherheit.",
+       opts:[{l:"Nein",d:"KI trifft solche Entscheidungen ohne menschliche Prüfung."},
+             {l:"Meistens",d:"Meistens entscheidet ein Mensch, nicht immer konsequent."},
+             {l:"Immer",d:"Klar geregelt: Menschen entscheiden, KI unterstützt."},
+             {l:"Dokumentiert",d:"Klar geregelt, dokumentiert und regelmäßig überprüft."}]},
+      {id:"2e",lock:false,
+       q:"Achten Sie darauf, dass Ihre KI-Anbieter und Partner selbst ethische Standards einhalten?",
+       ctx:"Wer Ihrer Anbieter gibt Kundendaten weiter? Wessen KI trainiert auf problematischen Daten? Verantwortung endet nicht an der Unternehmensgrenze.",
+       opts:[{l:"Nein",d:"Nicht geprüft — das ist Sache der Anbieter."},
+             {l:"Selten",d:"Bei größeren Partnern manchmal nachgefragt."},
+             {l:"Regelmäßig",d:"Wichtige Anbieter werden auf ethische Standards geprüft."},
+             {l:"Konsequent",d:"Ethische Standards in Lieferantenauswahl und Verträgen."}]}
+    ]
+  },
+  {
+    id:3, cls:"c3", name:"Soziale Verantwortung & Arbeit", weight:0.20,
+    accent:"#a02020",
+    desc:"Die zentrale Senat-Frage: Wie gehe ich als Unternehmer damit um, wenn KI Arbeitsplätze in meinem Unternehmen verändert oder überflüssig macht?",
+    warning:{type:"red", text:"Dies ist das Kernunterscheidungsmerkmal des Senat-Frameworks. Bitte antworten Sie besonders ehrlich — dieser Bereich definiert, was verantwortungsvolles Unternehmertum im KI-Zeitalter bedeutet."},
+    qs:[
+      {id:"3a",lock:true,
+       q:"⚑ Wissen Sie konkret, welche Tätigkeiten in Ihrem Unternehmen durch KI gefährdet oder verändert werden?",
+       ctx:"Sperrfrage — ohne diese Analyse können Sie keine verantwortungsvolle Entscheidung treffen.",
+       opts:[{l:"Nein",d:"Noch nicht systematisch analysiert."},
+             {l:"Grob",d:"Ungefähre Idee, aber keine fundierte Analyse."},
+             {l:"Untersucht",d:"Analyse gemacht, wissen was auf uns zukommt."},
+             {l:"Mit Szenarien",d:"Analyse, Szenarien, Zeitpläne vorhanden — und wir handeln danach."}]},
+      {id:"3b",lock:false,
+       q:"Haben Sie einen konkreten Plan für Mitarbeiter, deren Jobs durch KI wegfallen oder sich stark verändern?",
+       ctx:"Ein Plan bedeutet: Wer wird umgeschult? Wer versetzt? Wer erhält welche Unterstützung? 'Wir schauen dann mal' ist kein Plan.",
+       opts:[{l:"Nein",d:"Noch kein Plan — das ist noch nicht akut."},
+             {l:"Grob",d:"Ungefähre Idee, nichts Konkretes."},
+             {l:"In Erarbeitung",d:"Plan in Erarbeitung mit konkreten Maßnahmen."},
+             {l:"Vorhanden",d:"Dokumentierter Transformationsplan für Betroffene."}]},
+      {id:"3c",lock:false,
+       q:"Investieren Sie in die Weiterbildung aller Mitarbeiter für das KI-Zeitalter — nicht nur für Jüngere oder IT-Affine?",
+       ctx:"KI-Kompetenz ist keine reine IT-Aufgabe. Alle müssen verstehen, wie KI in ihrer Arbeit wirkt — von der Produktion bis zur Buchhaltung.",
+       opts:[{l:"Nein",d:"KI-Weiterbildung findet kaum statt."},
+             {l:"Punktuell",d:"Einzelne Teams werden geschult, kein System dahinter."},
+             {l:"Strukturiert",d:"Schulungsprogramm mit breiter Abdeckung."},
+             {l:"Umfassend",d:"Alle Ebenen einbezogen, mit nachweisbaren Ergebnissen."}]},
+      {id:"3d",lock:false,
+       q:"Binden Sie Ihre Mitarbeitervertretung früh ein, wenn Sie KI einführen?",
+       ctx:"'Früh' bedeutet: Bevor Sie einführen, nicht nachher. Mitarbeiter, die mitgestalten dürfen, sind engagierte Mitarbeiter.",
+       opts:[{l:"Nein",d:"Mitarbeiter erfahren von KI meist erst bei der Umsetzung."},
+             {l:"Spät",d:"Informiert, wenn Entscheidungen schon gefallen sind."},
+             {l:"Früh",d:"Betriebsrat/Mitarbeiter früh in die Planung einbezogen."},
+             {l:"Partnerschaftlich",d:"Mitarbeiter sind echte Mitgestalter."}]},
+      {id:"3e",lock:false,
+       q:"Setzen Sie klare Grenzen, wie KI Ihre Mitarbeiter überwachen oder beobachten darf?",
+       ctx:"KI kann Produktivität, Emotionen, Bewegungen erfassen. Nicht alles davon ist ethisch — oder legal.",
+       opts:[{l:"Nein",d:"Keine klaren Grenzen gesetzt oder geprüft."},
+             {l:"Ansatzweise",d:"Unausgesprochene Grenzen, aber keine klaren Regeln."},
+             {l:"Geregelt",d:"Klare, schriftliche Grenzen für KI-basiertes Monitoring."},
+             {l:"Transparent",d:"Klare Regeln, Mitarbeiter wissen Bescheid, keine Überwachung ohne Zustimmung."}]}
+    ]
+  },
+  {
+    id:4, cls:"c4", name:"Governance & Compliance", weight:0.18,
+    accent:"#0f6b56",
+    desc:"Haben Sie die rechtlichen Pflichten im Griff — und gibt es klare Verantwortlichkeiten für KI in Ihrem Unternehmen?",
+    qs:[
+      {id:"4a",lock:false,
+       q:"Haben Sie geprüft, ob Ihre KI-Nutzung mit dem Datenschutzrecht (DSGVO) vereinbar ist?",
+       ctx:"KI verarbeitet oft personenbezogene Daten von Kunden und Mitarbeitern. Die DSGVO schreibt klare Regeln vor.",
+       opts:[{l:"Nein",d:"Noch nicht konkret geprüft."},
+             {l:"Angenommen",d:"Wir gehen davon aus, dass es passt — ohne Prüfung."},
+             {l:"Grundlegend",d:"Datenschutzprüfung für KI durchgeführt."},
+             {l:"Vollständig",d:"DSGVO-Konformität dokumentiert, DSB einbezogen, regelmäßig geprüft."}]},
+      {id:"4b",lock:false,
+       q:"Gibt es in Ihrem Unternehmen jemanden, der klar für ein KI-System verantwortlich ist und dafür gerade steht?",
+       ctx:"'Alle' und 'niemand' sind keine Antworten. Jedes KI-System braucht einen menschlichen Verantwortlichen.",
+       opts:[{l:"Nein",d:"Niemand hat explizit die Verantwortung."},
+             {l:"Implizit",d:"Klar wer es ist — aber nicht formell geregelt."},
+             {l:"Geregelt",d:"Verantwortlichkeiten klar zugewiesen und bekannt."},
+             {l:"Dokumentiert",d:"Klar dokumentiert, bei Wechseln übergeben."}]},
+      {id:"4c",lock:true,
+       q:"⚑ Nutzen Sie keine KI-Systeme, die vom EU AI Act verboten sind (manipulative KI, soziales Scoring, Massenüberwachung)?",
+       ctx:"Sperrfrage — diese Systeme sind seit 2024 in der EU verboten. Verstöße können existenzbedrohende Bußgelder bedeuten.",
+       opts:[{l:"Nicht sicher",d:"Ich weiß nicht, was genau verboten ist."},
+             {l:"Wahrscheinlich",d:"Ich glaube nicht, dass wir solche Systeme nutzen — sicher bin ich nicht."},
+             {l:"Geprüft",d:"Geprüft, keine verbotenen Systeme im Einsatz."},
+             {l:"Dokumentiert",d:"Geprüft, dokumentiert, Mitarbeiter kennen die Grenzen."}]},
+      {id:"4d",lock:false,
+       q:"Merken Sie, wenn ein KI-System in Ihrem Unternehmen schlechtere Ergebnisse liefert — und haben Sie einen Notfallplan?",
+       ctx:"KI-Systeme können sich verschlechtern (Model Drift). Ohne Monitoring passiert das unbemerkt.",
+       opts:[{l:"Nein",d:"Erst wenn etwas sichtbar schiefläuft."},
+             {l:"Zufällig",d:"Manchmal bemerkt — kein System dahinter."},
+             {l:"Regelmäßig",d:"Systematische Qualitätsprüfung etabliert."},
+             {l:"Automatisiert",d:"Automatische Überwachung und definierte Eskalationsprozesse."}]},
+      {id:"4e",lock:false,
+       q:"Was passiert in Ihrem Unternehmen, wenn ein KI-System einen Fehler macht oder Schaden anrichtet?",
+       ctx:"Das wird passieren. Entscheidend ist, ob Sie vorbereitet sind.",
+       opts:[{l:"Unklar",d:"Nicht darüber nachgedacht, nicht geregelt."},
+             {l:"Informell",d:"Würden das intern klären — ohne definierten Prozess."},
+             {l:"Geregelt",d:"Notfallplan und interne Eskalationswege vorhanden."},
+             {l:"Geübt",d:"Plan vorhanden, geübt, inkl. externer Meldepflichten."}]}
+    ]
+  },
+  {
+    id:5, cls:"c5", name:"Nachhaltigkeit & gesellschaftliche Wirkung", weight:0.12,
+    accent:"#1a6b3c",
+    desc:"Als Senatsmitglied stehen Sie für 'Wirtschaft für Menschen'. Welche Auswirkungen hat Ihr KI-Einsatz auf Gesellschaft, Demokratie und Umwelt?",
+    qs:[
+      {id:"5a",lock:false,
+       q:"Wissen Sie, wie viel Energie Ihre KI-Tools verbrauchen — und ist das Teil Ihrer Klimabilanz?",
+       ctx:"KI ist energiehungrig. Das Training eines großen KI-Modells erzeugt so viel CO₂ wie fünf Autos in ihrem gesamten Leben.",
+       opts:[{l:"Nein",d:"Den Energieverbrauch von KI nicht auf dem Schirm."},
+             {l:"Bewusst",d:"Ich weiß, dass das relevant ist — noch nicht gemessen."},
+             {l:"Bekannt",d:"KI-Energieverbrauch als Teil der Klimabilanz erfasst."},
+             {l:"Optimiert",d:"Bekannt, in Strategie integriert, aktiv reduziert."}]},
+      {id:"5b",lock:false,
+       q:"Erreichen Ihre Produkte oder Services auch ältere Menschen oder Menschen mit eingeschränkter Digitalkompetenz?",
+       ctx:"KI kann Menschen ausschließen, die nicht mit Technologie vertraut sind.",
+       opts:[{l:"Nein",d:"Nicht bewusst berücksichtigt."},
+             {l:"Teilweise",d:"Problem bekannt, noch keine Lösung."},
+             {l:"Berücksichtigt",d:"Barrierefreiheit Teil des Designs."},
+             {l:"Vorbildlich",d:"Aktive Standards gesetzt und Zugänglichkeit gemessen."}]},
+      {id:"5c",lock:true,
+       q:"⚑ Setzt Ihr Unternehmen keine KI ein, um politische Meinungen zu beeinflussen oder Desinformation zu verbreiten?",
+       ctx:"Sperrfrage — dieser Bereich fällt unter die schwersten Verbote des EU AI Acts.",
+       opts:[{l:"Nicht sicher",d:"Ich weiß nicht genau, was darunter fällt."},
+             {l:"Bewusst nicht",d:"Überzeugt, dass wir das nicht tun — nicht geprüft."},
+             {l:"Geprüft",d:"Bewusst geprüft, solche Systeme nicht im Einsatz."},
+             {l:"Dokumentiert",d:"Klare Richtlinie, regelmäßig überprüft."}]},
+      {id:"5d",lock:false,
+       q:"Schafft Ihr KI-Einsatz auch Mehrwert für die Gesellschaft — jenseits Ihres Unternehmensergebnisses?",
+       ctx:"Senat-Leitfrage: 'Wirtschaft für Menschen' bedeutet auch: Was gibt Ihr Unternehmen der Gesellschaft zurück?",
+       opts:[{l:"Nein",d:"KI dient ausschließlich betrieblichen Zielen."},
+             {l:"Indirekt",d:"Wirtschaftlicher Erfolg schafft Arbeitsplätze — das ist unser Beitrag."},
+             {l:"Bewusst",d:"Konkrete Projekte oder Anwendungen mit gesellschaftlichem Nutzen."},
+             {l:"Messbar",d:"Gesellschaftliche Wirkung Teil der KI-Strategie — und gemessen."}]}
+    ]
+  },
+  {
+    id:6, cls:"c6", name:"Technische Umsetzungsreife", weight:0.10,
+    accent:"#8a5500",
+    desc:"Hier geht es nicht darum, ob Sie Technikexperte sind — sondern ob die Grundlagen in Ihrem Unternehmen stimmen.",
+    qs:[
+      {id:"6a",lock:false,
+       q:"Wissen Ihre Mitarbeiter, wie sie KI-Tools sicher und verantwortungsvoll einsetzen?",
+       ctx:"'Sicher' bedeutet: keine Firmengeheimnisse eingeben, keine datenschutzrelevanten Daten teilen, Ergebnisse kritisch prüfen.",
+       opts:[{l:"Nein",d:"Keine Schulung oder Anleitung für den KI-Einsatz."},
+             {l:"Minimal",d:"Grundlegende Hinweise gegeben, kein systematisches Training."},
+             {l:"Strukturiert",d:"Mitarbeiter werden regelmäßig für sichere KI-Nutzung geschult."},
+             {l:"Exzellent",d:"Starke interne KI-Kompetenz, kontinuierlich weiterentwickelt."}]},
+      {id:"6b",lock:false,
+       q:"Haben Sie Ihre Unternehmensdaten so geschützt, dass KI-Systeme keine Geheimnisse nach außen tragen können?",
+       ctx:"Wenn Mitarbeiter Firmeninformationen in externe KI-Tools eingeben, können diese Daten für Training genutzt oder abgerufen werden.",
+       opts:[{l:"Nein",d:"Nicht bekannt, welche Daten in externe KI-Systeme fließen."},
+             {l:"Grob",d:"Hinweise gegeben, aber keine technischen Schutzmaßnahmen."},
+             {l:"Geregelt",d:"Klare Regeln, welche Daten in welche Systeme dürfen."},
+             {l:"Gesichert",d:"Technische und organisatorische Maßnahmen etabliert und geprüft."}]},
+      {id:"6c",lock:false,
+       q:"Haben Sie sichergestellt, dass Ihr Unternehmen nicht vollständig von einem einzigen KI-Anbieter abhängig ist?",
+       ctx:"KI-Abhängigkeit ist ein Unternehmensrisiko: Was passiert, wenn der Anbieter teurer wird, abschaltet oder seine Bedingungen ändert?",
+       opts:[{l:"Nein",d:"Stark von einem Anbieter abhängig."},
+             {l:"Ansatzweise",d:"Denke darüber nach, noch keine Maßnahmen ergriffen."},
+             {l:"Bewusst",d:"Abhängigkeiten identifiziert und bewusst begrenzt."},
+             {l:"Strategisch",d:"Multi-Anbieter-Strategie Teil der KI-Governance."}]},
+      {id:"6d",lock:false,
+       q:"Kontrollieren Sie, ob die KI-Ergebnisse in Ihrem Unternehmen tatsächlich korrekt und verlässlich sind?",
+       ctx:"KI kann plausibel klingend falsch liegen. Ohne Qualitätskontrolle entscheiden Sie auf Basis von Fehlern.",
+       opts:[{l:"Nein",d:"KI-Outputs meist ohne systematische Prüfung genutzt."},
+             {l:"Manchmal",d:"Bei wichtigen Entscheidungen nachgeprüft — nicht konsequent."},
+             {l:"Regelmäßig",d:"Prozesse zur systematischen Validierung von KI-Outputs."},
+             {l:"Systematisch",d:"Qualitätssicherung in alle KI-Prozesse integriert."}]}
+    ]
+  },
+  {
+    id:7, cls:"c7", name:"Wirkung & Lernen", weight:0.06,
+    accent:"#5a2060",
+    desc:"Wissen Sie, ob KI in Ihrem Unternehmen wirklich den Unterschied macht — und lernen Sie als Organisation aus Erfahrungen?",
+    qs:[
+      {id:"7a",lock:false,
+       q:"Messen Sie, ob Ihre KI-Projekte wirklich den gewünschten Nutzen bringen — auch in sozialer und ethischer Hinsicht?",
+       ctx:"ROI allein reicht nicht. Senat-Frage: Macht KI Ihr Unternehmen auch besser bei Mitarbeiterzufriedenheit, Kundenwohl und gesellschaftlicher Wirkung?",
+       opts:[{l:"Nein",d:"KI-Erfolg wird nicht systematisch gemessen."},
+             {l:"Finanziell",d:"Kosteneinsparungen gemessen, keine sozialen KPIs."},
+             {l:"Mehrfach",d:"Wirtschaftlichen und sozialen Nutzen regelmäßig gemessen."},
+             {l:"Umfassend",d:"Vollständiges KPI-System inkl. Mitarbeiter-, Kunden- und Gesellschaftsperspektive."}]},
+      {id:"7b",lock:false,
+       q:"Testen Sie neue KI-Anwendungen zunächst klein, bevor Sie sie breit einsetzen?",
+       ctx:"Pilotprojekte schützen vor teuren Fehlern und erlauben Korrekturen bevor es zu spät ist.",
+       opts:[{l:"Selten",d:"KI meist direkt eingeführt, ohne systematischen Pilottest."},
+             {l:"Manchmal",d:"Bei größeren Projekten Pilot-Tests — nicht konsequent."},
+             {l:"Regelmäßig",d:"Pilot → Auswertung → Entscheidung ist unser Standard."},
+             {l:"Systematisch",d:"Klarer Prozess mit definierten Abbruchkriterien."}]},
+      {id:"7c",lock:false,
+       q:"Lernen Sie als Organisation aus KI-Fehlern und -Überraschungen — und teilen Sie das intern?",
+       ctx:"Fehler sind wertvoll — wenn man aus ihnen lernt. In vielen Unternehmen werden KI-Probleme unter den Tisch gekehrt.",
+       opts:[{l:"Nein",d:"KI-Probleme ad hoc gelöst, nicht dokumentiert oder geteilt."},
+             {l:"Informell",d:"Erfahrungen informell weitergegeben, nicht systematisch."},
+             {l:"Strukturiert",d:"Lessons-Learned-Prozess für KI-Projekte vorhanden."},
+             {l:"Kulturell",d:"Offene Fehlerkultur etabliert — systematisch ausgewertet und weitergegeben."}]},
+      {id:"7d",lock:false,
+       q:"Informieren Sie Ihre Kunden und die Öffentlichkeit offen darüber, wo und wie KI in Ihrem Unternehmen eingesetzt wird?",
+       ctx:"Transparenz schafft Vertrauen. Wer KI-Engagement aktiv kommuniziert, stärkt seine Reputation.",
+       opts:[{l:"Nein",d:"KI-Einsatz nicht aktiv kommuniziert."},
+             {l:"Auf Nachfrage",d:"Ehrlich wenn gefragt — aber nicht proaktiv."},
+             {l:"Aktiv",d:"Offen über KI-Einsatz kommuniziert (Website, Berichte)."},
+             {l:"Vorbildlich",d:"Volle Transparenz — nachvollziehbar und verständlich."}]}
+    ]
+  }
+];
+
+const LEVELS = [
+  {min:0, max:34, num:"I",  name:"KI-Beginner",  bg:"#b82020",pill:"rgba(255,255,255,0.15)", rec:"Priorisieren Sie Governance-Grundlagen und ethischen Rahmen vor weiterer KI-Expansion. Jedes weitere KI-Vorhaben ohne diese Basis erhöht das Haftungsrisiko."},
+  {min:35,max:59, num:"II", name:"KI-Lernender", bg:"#8a5500",pill:"rgba(255,255,255,0.15)", rec:"Gute Ansätze, aber lückenhafte Umsetzung. Fokussieren Sie auf Ethik und soziale Verantwortung (Felder 2 & 3) als nächste Priorität."},
+  {min:60,max:79, num:"III",name:"KI-Praktiker", bg:"#1b2b6b",pill:"rgba(255,255,255,0.15)", rec:"Solide Basis für verantwortungsvollen KI-Einsatz. Vertiefen Sie Nachhaltigkeits- und gesellschaftliche Wirkungsmessung."},
+  {min:80,max:100,num:"IV", name:"KI-Vorreiter", bg:"#1a6b3c",pill:"rgba(255,255,255,0.15)", rec:"Vorbildliche, ganzheitliche KI-Praxis. Teilen Sie Ihre Erfahrungen aktiv im Senat und übernehmen Sie eine Mentorenrolle."},
+];
+
+const RECS = {
+  1:"Entwickeln Sie eine bewusste KI-Strategie: Wohin wollen Sie, was erlauben Sie — und wer ist verantwortlich?",
+  2:"Ethik vor Expansion: Setzen Sie verbindliche Regeln, stellen Sie menschliche Kontrolle sicher und prüfen Sie Ihre Anbieter.",
+  3:"Starten Sie die Beschäftigungsfolgen-Analyse jetzt. Entwickeln Sie einen Transformationsplan mit und nicht gegen Ihre Mitarbeiter.",
+  4:"Compliance-Check: Klären Sie EU AI Act-Pflichten, DSGVO-Konformität und benennen Sie Verantwortliche für jedes KI-System.",
+  5:"Messen Sie den Energieverbrauch Ihrer KI-Infrastruktur und verankern Sie gesellschaftliche Wirkung in Ihrer Strategie.",
+  6:"Schulen Sie alle Mitarbeiter im sicheren KI-Einsatz und schützen Sie Ihre Unternehmensdaten vor unkontrolliertem Abfluss.",
+  7:"Führen Sie systematische Pilotprojekte und Lessons-Learned-Prozesse ein — und kommunizieren Sie Ihren KI-Einsatz transparent.",
+};
+
+let scores = {}, currentField = 0, radarChart = null;
+
+function buildFieldsPreview() {
+  const g = document.getElementById("fields-preview");
+  const colors = ["#1b2b6b","#4a3fa0","#a02020","#0f6b56","#1a6b3c","#8a5500","#5a2060"];
+  FIELDS.forEach((f,i) => {
+    const d = document.createElement("div"); d.className = "field-item";
+    d.style.borderLeftColor = colors[i];
+    d.innerHTML = `<div class="field-item-num" style="background:${colors[i]}">${f.id}</div><div class="field-item-name">${f.name}</div><div class="field-item-wgt" style="color:${colors[i]}">${Math.round(f.weight*100)}%</div>`;
+    g.appendChild(d);
+  });
+}
+
+function startAssessment() {
+  document.getElementById("page-intro").classList.remove("active");
+  document.getElementById("page-assess").classList.add("active");
+  currentField = 0; renderField(0);
+}
+
+function renderField(idx) {
+  const f = FIELDS[idx];
+  const pct = Math.round(idx/FIELDS.length*100);
+  document.getElementById("prog-bar").style.width = pct+"%";
+  document.getElementById("nav-tag").textContent = `Feld ${f.id} / 7`;
+
+  document.getElementById("field-banner").innerHTML = `
+    <div class="field-banner ${f.cls}">
+      <div class="field-step">Themenfeld ${f.id} von 7 · ${f.name}</div>
+      <div class="field-name">${f.name}</div>
+      <div class="field-desc">${f.desc}</div>
+      <span class="field-weight">${Math.round(f.weight*100)} % Gewichtung</span>
+    </div>`;
+
+  const aa = document.getElementById("alert-area");
+  aa.innerHTML = f.warning ? `<div class="alert-banner alert-${f.warning.type}">${f.warning.text}</div>` : "";
+
+  const qa = document.getElementById("questions-area"); qa.innerHTML = "";
+  f.qs.forEach((q,qi) => {
+    const card = document.createElement("div");
+    card.className = "q-card" + (q.lock?" lock":"");
+    const sv = scores[q.id]||null;
+    const opts = q.opts.map((o,oi) => {
+      const v=oi+1, sel=sv===v?` sel-${v}`:"";
+      return `<button class="ans-btn${sel}" onclick="pick('${q.id}',${v},this)">
+        <div class="ans-circle">${v}</div>
+        <span class="ans-label">${o.l}</span>
+        <span class="ans-desc">${o.d}</span>
+      </button>`;
+    }).join("");
+    card.innerHTML = `
+      <div class="q-top">
+        <div class="q-num">Frage ${qi+1} von ${f.qs.length}</div>
+        <div class="q-text">${q.q}</div>
+        ${q.ctx?`<div class="q-context">${q.ctx}</div>`:""}
+        ${q.lock?`<div class="q-lock-tag">⚑ Sperrfrage</div>`:""}
+      </div>
+      <div class="answers-row">${opts}</div>`;
+    qa.appendChild(card);
+  });
+
+  const dots = document.getElementById("step-dots"); dots.innerHTML = "";
+  FIELDS.forEach((_,i) => {
+    const d = document.createElement("div");
+    d.className = "dot"+(i<idx?" done":"")+(i===idx?" active":"");
+    dots.appendChild(d);
+  });
+
+  const fb = document.getElementById("btn-fwd");
+  if(idx===FIELDS.length-1) {
+    fb.innerHTML = `Ergebnisse anzeigen <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>`;
+  } else {
+    fb.innerHTML = `Weiter <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>`;
+  }
+}
+
+function pick(qid, val, btn) {
+  scores[qid] = val;
+  btn.closest(".answers-row").querySelectorAll(".ans-btn").forEach((b,i) => {
+    b.className = "ans-btn";
+    if(parseInt(b.dataset&&b.dataset.val||0)===val||[...b.parentNode.children].indexOf(b)+1===val)
+      b.classList.add(`sel-${val}`);
+  });
+  // Re-render to correctly apply selection
+  const grid = btn.closest(".answers-row");
+  grid.querySelectorAll(".ans-btn").forEach((b,i) => {
+    b.className = "ans-btn"+(i+1===val?` sel-${val}`:"");
+    b.onclick = function(){ pick(qid, i+1, b); };
+  });
+}
+
+function navForward() {
+  const f = FIELDS[currentField];
+  const miss = f.qs.filter(q=>!scores[q.id]);
+  if(miss.length) { alert(`Bitte beantworten Sie noch ${miss.length} Frage${miss.length>1?"n":""} in diesem Abschnitt.`); return; }
+  if(currentField<FIELDS.length-1) { currentField++; renderField(currentField); window.scrollTo({top:0,behavior:"smooth"}); }
+  else showResults();
+}
+
+function navBack() {
+  if(currentField>0) { currentField--; renderField(currentField); window.scrollTo({top:0,behavior:"smooth"}); }
+  else { document.getElementById("page-assess").classList.remove("active"); document.getElementById("page-intro").classList.add("active"); }
+}
+
+function calcResults() {
+  const fs = FIELDS.map(f => {
+    const vals = f.qs.map(q=>scores[q.id]||1);
+    const avg = vals.reduce((a,b)=>a+b,0)/vals.length;
+    return {field:f, avg, score:Math.round(avg/4*100)};
+  });
+  const total = Math.round(fs.reduce((s,x)=>s+x.score*x.field.weight,0));
+  const lockQs = FIELDS.flatMap(f=>f.qs.filter(q=>q.lock));
+  const viols = lockQs.filter(q=>scores[q.id]===1);
+  let level = LEVELS.find(l=>total>=l.min&&total<=l.max)||LEVELS[0];
+  if(viols.length) level=LEVELS[0];
+  return {fs, total, level, viols};
+}
+
+function showResults() {
+  document.getElementById("page-assess").classList.remove("active");
+  document.getElementById("page-results").classList.add("active");
+  document.getElementById("prog-bar").style.width="100%";
+  document.getElementById("nav-tag").textContent="Ergebnisse";
+  window.scrollTo({top:0,behavior:"smooth"});
+
+  const {fs, total, level, viols} = calcResults();
+  const co = document.getElementById("inp-company").value||"Ihr Unternehmen";
+  const nm = document.getElementById("inp-name").value;
+
+  document.getElementById("results-hero-area").innerHTML = `
+    <div class="results-hero" style="background:${level.bg}">
+      <div class="results-score-wrap">
+        <div class="score-big">${total}</div>
+        <div class="score-of">von 100 Punkten</div>
+        <div class="score-pill" style="background:rgba(255,255,255,0.15);color:white">Stufe ${level.num} · ${level.name}</div>
+      </div>
+      <div class="results-text">
+        <div class="results-company">${co}${nm?" · "+nm:""}</div>
+        <div class="results-level">${level.name}</div>
+        <div class="results-rec">${level.rec}</div>
+      </div>
+    </div>`;
+
+  const sb = document.getElementById("sperr-area");
+  sb.innerHTML = viols.length ? `<div class="sperr-box"><strong>⚑ Sperrkriterien ausgelöst:</strong> Bei ${viols.length} Kernfrage${viols.length>1?"n":""} wurde die niedrigste Stufe gewählt. Das Gesamtergebnis ist auf Stufe I (KI-Beginner) begrenzt — unabhängig vom Gesamtscore. Handeln Sie hier zuerst.</div>` : "";
+
+  const bars = document.getElementById("score-bars"); bars.innerHTML = "";
+  fs.forEach(x => {
+    const s=x.score;
+    const col=s>=80?"#1a6b3c":s>=60?"#1b2b6b":s>=35?"#8a5500":"#b82020";
+    const lbl=s>=80?"Vorbildlich":s>=60?"Praktiker":s>=35?"Lernender":"Beginner";
+    const row=document.createElement("div"); row.className="score-bar-row";
+    row.innerHTML=`<div class="sbr-name">${x.field.name}</div>
+      <div class="sbr-track"><div class="sbr-fill" style="width:0%;background:${col}" data-target="${s}"></div></div>
+      <div class="sbr-val" style="color:${col}">${s}</div>
+      <div class="sbr-tag" style="color:${col};font-size:11px;font-weight:700">${lbl}</div>`;
+    bars.appendChild(row);
+  });
+  setTimeout(()=>document.querySelectorAll(".sbr-fill").forEach(e=>e.style.width=e.dataset.target+"%"),200);
+
+  if(radarChart){radarChart.destroy();radarChart=null;}
+  setTimeout(()=>{
+    const ctx=document.getElementById("radar-canvas").getContext("2d");
+    radarChart=new Chart(ctx,{type:"radar",data:{
+      labels:fs.map(x=>x.field.name.length>20?x.field.name.substring(0,20)+"…":x.field.name),
+      datasets:[{label:"Score",data:fs.map(x=>x.score),
+        backgroundColor:"rgba(27,43,107,0.08)",borderColor:"#1b2b6b",borderWidth:2,
+        pointBackgroundColor:"#1b2b6b",pointRadius:5,pointHoverRadius:7}]
+    },options:{responsive:false,plugins:{legend:{display:false}},
+      scales:{r:{min:0,max:100,ticks:{stepSize:25,font:{size:10},backdropColor:"transparent"},
+        pointLabels:{font:{size:10}},grid:{color:"rgba(0,0,0,0.06)"},angleLines:{color:"rgba(0,0,0,0.06)"}}}}});
+  },300);
+
+  const rc=document.getElementById("rec-cards"); rc.innerHTML="";
+  [...fs].sort((a,b)=>a.score-b.score).slice(0,3).forEach((x,i)=>{
+    const d=document.createElement("div"); d.className=`rec-card rc-${i+1}`;
+    d.innerHTML=`<div class="rc-pri">Priorität ${i+1}</div>
+      <div class="rc-field">${x.field.name} · ${x.score} Punkte</div>
+      <div class="rc-text">${RECS[x.field.id]}</div>`;
+    rc.appendChild(d);
+  });
+}
+
+function resetAll() {
+  scores={}; currentField=0;
+  if(radarChart){radarChart.destroy();radarChart=null;}
+  document.getElementById("page-results").classList.remove("active");
+  document.getElementById("page-intro").classList.add("active");
+  document.getElementById("prog-bar").style.width="0%";
+  document.getElementById("nav-tag").textContent="KI-Assessment";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+buildFieldsPreview();
+</script>
+</body>
+</html>
